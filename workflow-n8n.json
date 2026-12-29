@@ -1,0 +1,124 @@
+{
+  "name": "Reservasi Hotel Borobudur",
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reservasi-hotel",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "reservasi-hotel"
+    },
+    {
+      "id": "n2",
+      "name": "Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return [{ json: $input.first().json.body }];"
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Simpan ke Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      }
+    },
+    {
+      "id": "n4",
+      "name": "Kirim Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Data').first().json.email }}",
+        "subject": "=Konfirmasi Reservasi {{ $('Data').first().json.kode }}",
+        "emailType": "text",
+        "message": "=Halo {{ $('Data').first().json.nama }},\n\nReservasi Anda di Hotel Borobudur Jakarta sudah diterima.\n\nKode: {{ $('Data').first().json.kode }}\nKamar: {{ $('Data').first().json.kamar }} x {{ $('Data').first().json.jumlah_kamar }}\nCheck-in: {{ $('Data').first().json.check_in }}\nCheck-out: {{ $('Data').first().json.check_out }}\nTotal perkiraan: Rp {{ $('Data').first().json.total }}\n\nTerima kasih.",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data": {
+      "main": [
+        [
+          {
+            "node": "Simpan ke Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simpan ke Sheet": {
+      "main": [
+        [
+          {
+            "node": "Kirim Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
