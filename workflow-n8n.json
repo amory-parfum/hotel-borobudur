@@ -2,14 +2,6 @@
   "name": "Reservasi Hotel Borobudur",
   "nodes": [
     {
-      "id": "n1",
-      "name": "Webhook",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        300
-      ],
       "parameters": {
         "httpMethod": "POST",
         "path": "reservasi-hotel",
@@ -18,71 +10,214 @@
           "allowedOrigins": "*"
         }
       },
-      "webhookId": "reservasi-hotel"
+      "id": "bc3033c3-7692-4d1c-bb43-9862df8b266e",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "11b9fb53-e557-47ec-81f5-f8e9d4ce1cf1"
     },
     {
-      "id": "n2",
+      "parameters": {
+        "jsCode": "return [{ json: $input.first().json.body }];"
+      },
+      "id": "59c9d61b-a8e9-4b1c-be35-06e8c6d1986a",
       "name": "Data",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        220,
-        300
-      ],
-      "parameters": {
-        "jsCode": "return [{ json: $input.first().json.body }];"
-      }
+        224,
+        0
+      ]
     },
     {
-      "id": "n3",
-      "name": "Simpan ke Sheet",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        440,
-        300
-      ],
       "parameters": {
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "mode": "url",
-          "value": ""
+          "value": "https://docs.google.com/spreadsheets/d/1PXqTl2NZhtm2zgY9hiuSxcy3diZXcy5q1AJlL4Jf1V8/edit?gid=0#gid=0",
+          "mode": "url"
         },
         "sheetName": {
           "__rl": true,
-          "mode": "name",
-          "value": "Sheet1"
+          "value": "Sheet1",
+          "mode": "name"
         },
         "columns": {
           "mappingMode": "autoMapInputData",
           "value": {},
           "matchingColumns": [],
-          "schema": []
+          "schema": [
+            {
+              "id": "kode",
+              "displayName": "kode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nama",
+              "displayName": "nama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "hp",
+              "displayName": "hp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "kamar",
+              "displayName": "kamar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jumlah_kamar",
+              "displayName": "jumlah_kamar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jumlah_tamu",
+              "displayName": "jumlah_tamu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "check_in",
+              "displayName": "check_in",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "check_out",
+              "displayName": "check_out",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "malam",
+              "displayName": "malam",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "waktu",
+              "displayName": "waktu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
         },
-        "options": {
-          "cellFormat": "RAW"
+        "options": {}
+      },
+      "id": "a8192a55-a97d-40b0-8eb7-b538662ed558",
+      "name": "Simpan ke Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "asSBLmhczQqj2AYI",
+          "name": "Google Sheets account"
         }
       }
     },
     {
-      "id": "n4",
-      "name": "Kirim Email",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [
-        660,
-        300
-      ],
       "parameters": {
         "sendTo": "={{ $('Data').first().json.email }}",
         "subject": "=Konfirmasi Reservasi {{ $('Data').first().json.kode }}",
         "emailType": "text",
         "message": "=Halo {{ $('Data').first().json.nama }},\n\nReservasi Anda di Hotel Borobudur Jakarta sudah diterima.\n\nKode: {{ $('Data').first().json.kode }}\nKamar: {{ $('Data').first().json.kamar }} x {{ $('Data').first().json.jumlah_kamar }}\nCheck-in: {{ $('Data').first().json.check_in }}\nCheck-out: {{ $('Data').first().json.check_out }}\nTotal perkiraan: Rp {{ $('Data').first().json.total }}\n\nTerima kasih.",
         "options": {}
+      },
+      "id": "6925f6a3-e6d9-4834-8e6e-768c61f10626",
+      "name": "Kirim Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        656,
+        0
+      ],
+      "webhookId": "275f87ac-6158-4ea5-b8aa-61f04d6da154",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "bIucQTkVm6iPbJpw",
+          "name": "Gmail account"
+        }
       }
     }
   ],
+  "pinData": {},
   "connections": {
     "Webhook": {
       "main": [
@@ -118,7 +253,17 @@
       ]
     }
   },
+  "active": true,
   "settings": {
-    "executionOrder": "v1"
-  }
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "10bb00c4-afc8-41dd-b248-d7f724fe3151",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c904ddb4f4bd7d9741fdaf08fc42f1298ff1946072e8f8b548ab699a869f487a"
+  },
+  "nodeGroups": [],
+  "id": "8YC16H7O7A2SawWw",
+  "tags": []
 }
