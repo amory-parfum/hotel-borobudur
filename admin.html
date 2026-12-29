@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Hotel Borobudur Jakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--moss:#1d3a2f;--moss2:#2b5240;--stone:#eef0ed;--paper:#fbfbf9;--ink:#232a27;--mute:#5d6762;--brass:#b3843a;--line:#d6dad5;--lagoon:#2e6e72}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--stone);line-height:1.5}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--moss);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:700}
+.tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:30px 0 8px}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);color:var(--moss)}
+.sub{color:var(--mute);margin:6px 0 24px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px}
+.card h2{font-size:1.5rem;color:var(--moss);margin-bottom:14px}
+.st{margin-bottom:16px}
+.st .row{display:flex;justify-content:space-between;font-weight:500}
+.st .bar{height:9px;background:#e3e8e4;border-radius:6px;margin:6px 0 4px;overflow:hidden}
+.st .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--moss),var(--lagoon));border-radius:6px}
+.st small{color:var(--mute);font-size:.8rem}
+.big{font-family:"Cormorant Garamond",serif;font-size:3.6rem;font-weight:700;color:var(--lagoon);line-height:1}
+.mute{color:var(--mute);font-size:.88rem;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.stats .card{padding:16px 20px}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--moss)}
+.stats span{font-size:.85rem;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+input,select{font:inherit;padding:9px 10px;border:1px solid #b9c0bb;border-radius:4px;background:#fff;color:var(--ink)}
+.btn{font:inherit;font-weight:600;background:var(--brass);color:#fff;border:0;border-radius:4px;padding:10px 16px;cursor:pointer}
+.btn:hover{background:#9c7230}
+.btn.g{background:transparent;color:var(--moss);border:1.5px solid var(--moss)}
+.btn.g:hover{background:var(--moss);color:#fff}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:820px}
+th{text-align:left;color:var(--mute);font-weight:500;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--mute)}
+.kosong{text-align:center;color:var(--mute);padding:28px}
+.bd{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:600}
+.bd.ok{background:#e6f1ea;color:#1d5a37}.bd.w{background:#f6ecd8;color:#8a6420}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--moss)}
+#gate form{background:#fff;border-radius:8px;padding:28px;max-width:360px;width:100%}
+#gate h2{font-size:1.9rem;color:var(--moss);margin-bottom:6px}
+#gate label{display:block;font-size:.85rem;color:var(--mute);margin:14px 0 4px}
+#gate input{width:100%}
+#gate .btn{width:100%;margin-top:14px}
+.err{color:#a3261b;font-size:.88rem;min-height:1.2em;margin-top:8px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="gate"><form id="gate-f">
+<h2>Admin Hotel Borobudur</h2>
+<p style="color:var(--mute);font-size:.92rem">Masuk untuk melihat data reservasi.</p>
+<label for="gate-pw">Kata sandi admin</label>
+<input id="gate-pw" type="password" autocomplete="off">
+<p class="err" id="gate-err" role="alert"></p>
+<button class="btn" type="submit">Masuk</button>
+<p class="mute" style="text-align:center">Versi demo: kata sandi <b>admin123</b></p>
+</form></div>
+
+<div id="app" hidden>
+<header><div class="wrap"><span class="logo">Hotel Borobudur Jakarta</span><span style="font-size:.9rem;opacity:.85">Dasbor Admin</span></div></header>
+<div class="wrap">
+<p class="tag">Pusat kendali / Reservasi tamu</p>
+<h1>Tahapan Reservasi</h1>
+<p class="sub">Funnel reservasi: Pengunjung → Akun terdaftar → Reservasi dibuat → Email konfirmasi terkirim (lewat n8n).</p>
+
+<div class="grid">
+<div class="card"><h2>Empat tahap reservasi</h2><div id="funnel"></div></div>
+<div class="card"><h2>Analisis perpindahan tahap</h2>
+<p class="big" id="drop">0%</p>
+<p class="mute" id="drop-ket"></p>
+<p class="mute" id="konv"></p>
+<button class="btn" id="btn-segar" type="button" style="margin-top:18px">Segarkan data</button></div>
+</div>
+
+<div class="stats">
+<div class="card"><b id="stat-n">0</b><span>Total reservasi</span></div>
+<div class="card"><b id="stat-rp">Rp 0</b><span>Perkiraan pendapatan (belum pajak)</span></div>
+<div class="card"><b id="stat-m">0</b><span>Total malam menginap</span></div>
+</div>
+
+<div class="card" style="margin-bottom:40px">
+<h2>Daftar reservasi</h2>
+<div class="tools">
+<input id="cari" type="search" placeholder="Cari kode, nama, atau email" aria-label="Cari reservasi">
+<select id="f-kamar" aria-label="Filter tipe kamar"><option value="semua">Semua tipe kamar</option><option>Deluxe</option><option>Executive</option><option>Suite</option><option>Presidential Suite</option></select>
+<button class="btn g" id="btn-csv" type="button">Unduh CSV</button>
+</div>
+<div class="sc"><table>
+<thead><tr><th>Kode</th><th>Tamu</th><th>Kamar</th><th>Check-in</th><th>Check-out</th><th>Tamu</th><th>Total</th><th>Email</th><th>Waktu</th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+</div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp=n=>"Rp "+(+n||0).toLocaleString("id-ID");
+const baca=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const tgl=s=>{const d=new Date(s);return isNaN(d)?"-":d.toLocaleString("id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})};
+const PASS="admin123";
+
+function tahap(){
+ const res=baca("reservasi",[]),users=baca("hb_users",[]);
+ const akun=Math.max(users.length,new Set(res.map(x=>x.email)).size);
+ const kirim=res.filter(x=>x.email_terkirim).length;
+ const kunj=Math.max(+baca("hb_kunjungan",0)||0,akun,res.length);
+ return[
+  {n:"Pengunjung",v:kunj,d:"Kunjungan halaman website"},
+  {n:"Akun terdaftar",v:akun,d:"Pengunjung yang membuat akun"},
+  {n:"Reservasi dibuat",v:res.length,d:"Form reservasi dikonfirmasi"},
+  {n:"Email terkirim",v:kirim,d:"Konfirmasi dikirim lewat n8n"}];
+}
+
+function renderFunnel(){
+ const t=tahap(),max=Math.max(1,t[0].v);
+ let big={p:-1,i:1,lost:0};
+ $("funnel").innerHTML=t.map((s,i)=>{
+  let note=s.d;
+  if(i>0){
+   const prev=t[i-1].v,p=prev>0?Math.max(0,Math.round((prev-s.v)/prev*100)):0;
+   note=p+"% tidak melanjutkan dari tahap sebelumnya";
+   if(p>big.p)big={p,i,lost:Math.max(0,prev-s.v)};
+  }
+  const w=Math.min(100,Math.max(s.v/max*100,s.v>0?3:0));
+  return'<div class="st"><div class="row"><span>'+esc(s.n)+'</span><b>'+s.v+'</b></div><div class="bar"><i style="width:'+w+'%"></i></div><small>'+esc(note)+'</small></div>';
+ }).join("");
+ $("drop").textContent=Math.max(0,big.p)+"%";
+ $("drop-ket").innerHTML="Penurunan terbesar: <b>"+esc(t[big.i-1].n)+" ke "+esc(t[big.i].n)+"</b> ("+big.lost+" data)";
+ const konv=t[0].v>0?Math.round(t[3].v/t[0].v*1000)/10:0;
+ $("konv").textContent=konv+"% pengunjung berakhir dengan email konfirmasi.";
+}
+
+function renderTabel(){
+ const q=$("cari").value.trim().toLowerCase(),k=$("f-kamar").value;
+ const l=baca("reservasi",[]).filter(x=>(k==="semua"||x.kamar===k)&&(!q||[x.kode,x.nama,x.email_tamu,x.email].join(" ").toLowerCase().includes(q))).reverse();
+ $("stat-n").textContent=l.length;
+ $("stat-rp").textContent=rp(l.reduce((a,x)=>a+(+x.total||0),0));
+ $("stat-m").textContent=l.reduce((a,x)=>a+(+x.malam||0),0);
+ $("tbody").innerHTML=l.length?l.map(x=>'<tr><td><b>'+esc(x.kode)+'</b></td><td>'+esc(x.nama)+'<small>'+esc(x.email_tamu||x.email)+'</small></td><td>'+esc(x.kamar)+(x.jumlah_kamar?' × '+esc(x.jumlah_kamar):'')+'</td><td>'+esc(x.masuk)+'</td><td>'+esc(x.keluar)+'</td><td>'+esc(x.jumlah_tamu||"-")+'</td><td>'+(x.total?rp(x.total):"-")+'</td><td>'+(x.email_terkirim?'<span class="bd ok">Terkirim</span>':'<span class="bd w">Menunggu</span>')+'</td><td>'+(x.waktu?tgl(x.waktu):"-")+'</td></tr>').join(""):'<tr><td colspan="9" class="kosong">Belum ada reservasi.</td></tr>';
+}
+
+function render(){renderFunnel();renderTabel()}
+
+function csv(){
+ const l=baca("reservasi",[]);
+ const kol=["kode","nama","email_tamu","hp","kamar","jumlah_kamar","jumlah_tamu","masuk","keluar","malam","total","email_terkirim","waktu"];
+ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const s=[kol.join(",")].concat(l.map(x=>kol.map(c=>q(x[c])).join(","))).join("\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+s],{type:"text/csv;charset=utf-8"}));
+ a.download="reservasi-hotel-borobudur.csv";a.click();
+}
+
+$("gate-f").addEventListener("submit",e=>{
+ e.preventDefault();
+ if($("gate-pw").value===PASS){$("gate").hidden=true;$("app").hidden=false;render()}
+ else $("gate-err").textContent="Kata sandi salah.";
+});
+$("cari").addEventListener("input",renderTabel);
+$("f-kamar").addEventListener("change",renderTabel);
+$("btn-segar").addEventListener("click",render);
+$("btn-csv").addEventListener("click",csv);
+/* Saat ada reservasi baru di tab lain, dasbor ikut diperbarui otomatis */
+window.addEventListener("storage",()=>{if(!$("app").hidden)render()});
+</script>
+</body>
+</html>

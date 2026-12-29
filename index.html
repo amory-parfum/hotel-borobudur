@@ -227,7 +227,13 @@ $("form").addEventListener("submit",e=>{
  $("err").textContent=m;if(m)return;
  const kode="BRB-"+Math.random().toString(36).slice(2,8).toUpperCase();
  $("ok").innerHTML=`<div class="ok" role="status"><h3>Reservasi diterima</h3><p>Kode pemesanan: <b>${kode}</b></p><p>${$("nama").value.trim()}, ${r.nama} × ${$("jml").value}, ${n} malam. Total perkiraan ${rp(n*(+$("jml").value)*r.harga)}.</p></div>`;
- try{const l=JSON.parse(localStorage.getItem("reservasi")||"[]");l.push({kode,email:user.email,nama:$("nama").value.trim(),kamar:r.nama,masuk:$("in").value,keluar:$("out").value});localStorage.setItem("reservasi",JSON.stringify(l))}catch(x){}
+ try{const l=JSON.parse(localStorage.getItem("reservasi")||"[]");l.push({kode,email:user.email,nama:$("nama").value.trim(),kamar:r.nama,masuk:$("in").value,keluar:$("out").value,hp:$("hp").value.trim(),email_tamu:$("email").value.trim(),jumlah_kamar:+$("jml").value,jumlah_tamu:+$("tamu").value,malam:n,total:n*(+$("jml").value)*r.harga,waktu:new Date().toISOString(),email_terkirim:false});localStorage.setItem("reservasi",JSON.stringify(l))}catch(x){}
+ /* Kirim data reservasi ke webhook n8n */
+ const payload={kode,nama:$("nama").value.trim(),hp:$("hp").value.trim(),email:$("email").value.trim(),kamar:r.nama,jumlah_kamar:+$("jml").value,jumlah_tamu:+$("tamu").value,check_in:$("in").value,check_out:$("out").value,malam:n,total:n*(+$("jml").value)*r.harga,waktu:new Date().toISOString()};
+ fetch("http://localhost:5678/webhook/reservasi-hotel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+ .then(res=>res.json())
+ .then(()=>{try{const l=JSON.parse(localStorage.getItem("reservasi")||"[]");const x=l.find(y=>y.kode===kode);if(x){x.email_terkirim=true;localStorage.setItem("reservasi",JSON.stringify(l))}}catch(e){}const box=$("ok").querySelector(".ok");if(box)box.insertAdjacentHTML("beforeend","<p>Email konfirmasi dikirim ke <b>"+esc(payload.email)+"</b>.</p>")})
+ .catch(err=>console.error("Webhook gagal:",err));
  riwayat();
 });
 /* Login (demo: data tersimpan di localStorage browser) */
@@ -284,6 +290,7 @@ $("f-auth").addEventListener("submit",async e=>{
  }
  tulis("hb_sesi",user);tutupAuth();renderAkun();riwayat();
 });
+try{localStorage.setItem("hb_kunjungan",String((+localStorage.getItem("hb_kunjungan")||0)+1))}catch(e){}
 renderAkun();riwayat();
 update();
 /* Opsional: tempel alamat gambar dari internet di sini, contoh: "hotel-1":"https://situs.com/foto.jpg". File di folder foto/ tetap dipakai lebih dulu. */
